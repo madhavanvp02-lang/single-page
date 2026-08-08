@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block heading %}
+Good to see you, {{ session.name.split()[0] }} 👋
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-card">
+
+<div>
+
+<span class="badge">
+SMART ACADEMIC DASHBOARD
+</span>
+
+<h2>
+Your campus,
+<span>organized.</span>
+</h2>
+
+<p>
+Manage attendance, curriculum activities
+and student performance from one platform.
+</p>
+
+</div>
+
+<i class="bi bi-stars hero-icon"></i>
+
+</section>
+
+
+<section class="stats">
+
+<div class="stat">
+
+<div class="icon purple">
+<i class="bi bi-calendar-check"></i>
+</div>
+
+<div>
+<small>Overall Attendance</small>
+<h3>{{ percentage }}%</h3>
+<span>Live calculation</span>
+</div>
+
+</div>
+
+
+<div class="stat">
+
+<div class="icon blue">
+<i class="bi bi-book"></i>
+</div>
+
+<div>
+<small>Total Subjects</small>
+<h3>{{ subjects|length }}</h3>
+<span>Active courses</span>
+</div>
+
+</div>
+
+
+<div class="stat">
+
+<div class="icon green">
+<i class="bi bi-lightbulb"></i>
+</div>
+
+<div>
+<small>Upcoming Activities</small>
+<h3>{{ activities|length }}</h3>
+<span>Stay engaged</span>
+</div>
+
+</div>
+
+</section>
+
+
+<div class="dashboard-grid">
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<div>
+<h3>Attendance Overview</h3>
+<p>Your academic attendance performance</p>
+</div>
+
+<i class="bi bi-bar-chart"></i>
+
+</div>
+
+
+<div class="attendance-circle">
+
+<div>
+<strong>{{ percentage }}%</strong>
+<small>Attendance</small>
+</div>
+
+</div>
+
+
+<div class="progress">
+
+<span style=<width:>{{ percentage }}%"></span>
+
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<div>
+<h3>Upcoming Activities</h3>
+<p>Important academic events</p>
+</div>
+
+<i class="bi bi-calendar-event"></i>
+
+</div>
+
+
+{% for activity in activities %}
+
+<div class="activity">
+
+<div class="activity-date">
+<strong>
+{{ activity.activity_date[8:10] }}
+</strong>
+</div>
+
+<div>
+
+<strong>{{ activity.title }}</strong>
+
+<p>
+{{ activity.activity_type }}
+</p>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}
